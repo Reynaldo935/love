@@ -1,0 +1,499 @@
+/* Reset y Variables Románticas (Mejorado: Colores Mantenidos, Más Dinamismo) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta Romántica: Rosas suaves, rojos melocotón, púrpuras lavanda (Mantenida) */
+    --rosa-suave: #FFC0CB;
+    --rojo-melocoton: #FF69B4;
+    --purpura-lavanda: #9370DB;
+    --blanco-romantico: rgba(255, 255, 255, 0.9);
+    --sombra-romantica: rgba(255, 105, 180, 0.3);
+    --gradiente-romantico: linear-gradient(135deg, var(--rosa-suave), var(--rojo-melocoton), var(--purpura-lavanda));
+    /* Nuevas Variables para Dinamismo */
+    --gradiente-animado: linear-gradient(135deg, var(--rosa-suave), var(--rojo-melocoton), var(--purpura-lavanda), var(--rosa-suave));
+    --sombra-dinamica: rgba(255, 105, 180, 0.4);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--gradiente-romantico);
+    background-size: 400% 400%; /* Para animación de gradiente */
+    background-attachment: fixed;
+    color: var(--blanco-romantico);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    /* Mejora: Animación de Fondo Gradiente Movible (No Sólido) */
+    animation: gradiente-movimiento 15s ease infinite;
+}
+
+/* Animación de Fondo Gradiente: Movible y Dinámico */
+@keyframes gradiente-movimiento {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Lluvia Romántica: Caída Constante e Infinita de Corazones y Pétalos (Nueva Sección Principal) */
+/* Genera múltiples elementos pseudo con delays para efecto infinito y constante desde el inicio */
+body::before,
+body::after,
+body > .contenedor-principal::before,
+body > .contenedor-principal::after,
+header::before,
+header::after,
+footer::before,
+footer::after {
+    content: '';
+    position: fixed;
+    top: -10%;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1; /* Detrás del contenido principal */
+    overflow: hidden;
+}
+
+/* Corazones Cayendo: Múltiples Instancias con Delays para Infinito */
+body::before {
+    content: '💖 💖 💖'; /* Múltiples corazones para densidad */
+    font-size: 20px;
+    color: var(--rojo-melocoton);
+    animation: caida-corazon 8s linear infinite;
+    animation-delay: 0s;
+    white-space: nowrap;
+    transform: translateX(-100px); /* Inicio fuera de pantalla */
+}
+
+body::after {
+    content: '💕 💕 💕';
+    font-size: 18px;
+    color: var(--purpura-lavanda);
+    animation: caida-corazon 10s linear infinite;
+    animation-delay: 2s;
+    white-space: nowrap;
+    transform: translateX(-100px);
+}
+
+header::before {
+    content: '💖';
+    font-size: 25px;
+    color: var(--rosa-suave);
+    animation: caida-corazon-diagonal 12s linear infinite;
+    animation-delay: 1s;
+    white-space: nowrap;
+}
+
+header::after {
+    content: '💕';
+    font-size: 22px;
+    color: var(--rojo-melocoton);
+    animation: caida-corazon-diagonal 9s linear infinite;
+    animation-delay: 4s;
+    white-space: nowrap;
+}
+
+/* Pétalos Cayendo: Usando Emojis de Flores para Efecto Romántico */
+.contenedor-principal::before {
+    content: '🌸 🌸 🌸 🌺 🌺';
+    font-size: 24px;
+    color: var(--purpura-lavanda);
+    animation: caida-petalos 7s linear infinite;
+    animation-delay: 0.5s;
+    white-space: nowrap;
+    transform: translateX(-100px);
+}
+
+.contenedor-principal::after {
+    content: '🌹 🌹 🌹';
+    font-size: 20px;
+    color: var(--rosa-suave);
+    animation: caida-petalos 11s linear infinite;
+    animation-delay: 3s;
+    white-space: nowrap;
+    transform: translateX(-100px);
+}
+
+footer::before {
+    content: '🌸';
+    font-size: 28px;
+    color: var(--rojo-melocoton);
+    animation: caida-petalos-diagonal 14s linear infinite;
+    animation-delay: 6s;
+    white-space: nowrap;
+}
+
+/* Keyframes para Caída Constante e Infinita */
+@keyframes caida-corazon {
+    0% {
+        transform: translateY(-100px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes caida-corazon-diagonal {
+    0% {
+        transform: translateY(-100px) translateX(-50px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(calc(100vw + 50px)) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes caida-petalos {
+    0% {
+        transform: translateY(-100px) translateX(0) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(50vh) translateX(50px) rotate(180deg) scale(1.2); /* Giro y deriva */
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(-50px) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes caida-petalos-diagonal {
+    0% {
+        transform: translateY(-100px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(calc(100vw)) rotate(540deg);
+        opacity: 0;
+    }
+}
+
+/* Mejora: Más Corazones/Pétalos al Aceptar (Intensifica la Lluvia) */
+body.aceptado::before,
+body.aceptado::after {
+    content: '💖 💕 💖 💕 💖'; /* Más densidad al aceptar */
+    font-size: 22px;
+    animation-duration: 5s; /* Más rápido para celebración */
+    animation-delay: 0s; /* Sin delay para explosión */
+}
+
+/* Animación de Corazones Flotantes Mejorada (Ahora Más Dinámica y Constante) */
+body::before,
+body::after {
+    content: '💖';
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 500; /* Encima de la lluvia base */
+    animation: float-corazon-mejorado 6s linear infinite;
+    opacity: 0.7; /* Siempre visible, pero sutil */
+    transition: opacity 0.5s ease, transform 0.3s ease;
+    /* Múltiples posiciones iniciales para variedad */
+}
+
+body::before {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+body::after {
+    left: 80%;
+    animation-delay: 3s;
+}
+
+body.aceptado::before,
+body.aceptado::after {
+    opacity: 1;
+    font-size: 25px; /* Más grandes en celebración */
+    animation-duration: 4s; /* Más rápidos */
+}
+
+@keyframes float-corazon-mejorado {
+    0% { 
+        transform: translateY(100vh) translateX(0) rotate(0deg) scale(0.5); 
+        opacity: 0; 
+    }
+    10% { 
+        opacity: 1; 
+        scale :1; 
+    }
+    100% { 
+        transform: translateY(-100px) translateX(50px) rotate(360deg) scale(1.2); 
+        opacity: 0; 
+    }
+}
+
+/* Header Romántico (Mejorado: Más Movible con Sutil Parallax) */
+header {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rosa-suave);
+    position: relative;
+    /* Mejora: Sutil movimiento al scroll */
+    transition: transform 0.3s ease;
+}
+
+header:hover {
+    transform: translateY(-5px);
+}
+
+.titulo-romantico {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: var(--rojo-melocoton);
+    text-shadow: 2px 2px 4px var(--sombra-romantica);
+    margin-bottom: 0.5rem;
+    animation: pulse-romantico 2s ease-in-out infinite;
+    /* Mejora: Rotación sutil continua */
+    animation: pulse-romantico-rotacion 3s ease-in-out infinite;
+}
+
+@keyframes pulse-romantico-rotacion {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg); 
+    }
+    50% { 
+        transform: scale(1.05) rotate(1deg); 
+    }
+}
+
+.subtitulo {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--purpura-lavanda);
+    /* Mejora: Ondulación suave */
+    animation: ondulacion-texto 4s ease-in-out infinite;
+}
+
+@keyframes ondulacion-texto {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+}
+
+/* Contenedor Principal: Grid para Distribuir Imágenes "Regadas" (Mejorado: Más Fluido) */
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    position: relative;
+    /* Mejora: Sutil movimiento al scroll (parallax) */
+    transition: transform 0.5s ease;
+}
+
+.contenedor-principal:hover {
+    transform: translateX(10px);
+}
+
+/* Imágenes Flotantes: Distribuídas y Animadas (Mejorado: Movimiento Continuo y Deriva) */
+.imagen-flotante {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--sombra-romantica);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: float-suave-mejorado 6s ease-in-out infinite;
+    /* Mejora: Deriva horizontal sutil */
+    position: relative;
+}
+
+.imagen-flotante:nth-child(even) {
+    animation-delay: 2s; /* Variedad en delays */
+}
+
+.imagen-flotante:hover {
+    transform: scale(1.05) rotate(2deg) translateY(-10px);
+    box-shadow: 0 20px 50px var(--sombra-dinamica);
+}
+
+@keyframes float-suave-mejorado {
+    0%, 100% { 
+        transform: translateY(0px) translateX(0) rotate(0deg); 
+    }
+    25% { 
+        transform: translateY(-10px) translateX(5px) rotate(1deg); 
+    }
+    50% { 
+        transform: translateY(0px) translateX(-5px) rotate(-1deg); 
+    }
+    75% { 
+        transform: translateY(-5px) translateX(10px) rotate(2deg); 
+    }
+}
+
+/* Secciones de Poemas (Mejorado: Transparencia Dinámica y Ondulación) */
+.seccion-hero,
+.seccion-poema,
+.seccion-pareja {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    /* Mejora: Animación de brillo sutil */
+    animation: brillo-seccion 8s ease-in-out infinite;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes brillo-seccion {
+    0%, 100% { 
+        box-shadow: inset 0 0 20px var(--sombra-romantica); 
+    }
+    50% { 
+        box-shadow: inset 0 0 40px var(--sombra-dinamica); 
+    }
+}
+
+.contenido-hero,
+.contenido-poema,
+.contenido-pareja {
+    position: relative;
+    z-index: 2;
+}
+
+.poema-hero,
+.poema-texto {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--blanco-romantico);
+    margin: 1rem 0;
+    text-shadow: 1px 1px 2px var(--sombra-romantica);
+    line-height: 1.8;
+    /* Mejora: Ondulación continua en texto */
+    animation: ondulacion-poema 5s ease-in-out infinite;
+}
+
+@keyframes ondulacion-poema {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+}
+
+.titulo-poema {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--rojo-melocoton);
+    margin-bottom: 1rem;
+    /* Mejora: Pulso más dinámico */
+    animation: pulse-titulo 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-titulo {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.03) rotate(0.5deg); }
+}
+
+.imagen-poema {
+    width: 80%;
+    margin: 1rem auto;
+    display: block;
+    border-radius: 15px;
+    /* Mejora: Sutil rotación al hover */
+    transition: transform 0.4s ease;
+}
+
+.imagen-poema:hover {
+    transform: rotate(1deg) scale(1.02);
+}
+
+/* Botón Romántico (Mejorado: Más Interactivo y Brillante) */
+.btn-romantico {
+    background: var(--gradiente-romantico);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-family: 'Dancing Script', cursive;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 2rem auto;
+    /* Mejora: Brillo pulsante */
+    box-shadow: 0 5px 15px var(--sombra-romantica);
+    animation: brillo-boton 3s ease-in-out infinite;
+}
+
+@keyframes brillo-boton {
+    0%, 100% { box-shadow: 0 5px 15px var(--sombra-romantica); }
+    50% { box-shadow: 0 10px 25px var(--sombra-dinamica); }
+}
+
+.btn-romantico:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 15px 30px var(--sombra-dinamica);
+}
+
+/* Footer (Mejorado: Ondulación Sutil) */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--blanco-romantico);
+    margin-top: 2rem;
+    /* Mejora: Movimiento suave */
+    animation: ondulacion-footer 6s ease-in-out infinite;
+}
+
+@keyframes ondulacion-footer {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+}
+
+/* Responsive: Adaptable a Móviles (Mejorado: Animaciones Más Ligeras en Móvil) */
+@media (max-width: 768px) {
+    .titulo-romantico { font-size: 2.5rem; }
+    .contenedor-principal { 
+        grid-template-columns: 1fr; 
+        padding: 1rem; 
+        animation-duration: 1.5s; /* Más rápido en móvil para performance */
+    }
+    .imagen-flotante { height: 200px; }
+    .poema-hero, .poema-texto { font-size: 1.2rem; }
+    
+    /* Reducir complejidad de lluvia en móvil para fluidez */
+    body::before, body::after { font-size: 16px; animation-duration: 10s; }
+    .contenedor-principal::before, .contenedor-principal::after { font-size: 18px; animation-duration: 9s; }
+}
+
+/* Canvas para Confetti (Sorpresa en JS) - Mantenido y Mejorado con Z-Index */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100}
